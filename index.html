@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#101214">
+<meta name="theme-color" content="#efefed">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nossas Finanças">
@@ -11,14 +12,29 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Nossas Finanças</title>
 <style>
-  html, body { margin: 0; padding: 0; background: #101214; }
+  html, body { margin: 0; padding: 0; background: #efefed; }
   body { padding-top: env(safe-area-inset-top); }
   #root { min-height: 100vh; }
   * { -webkit-tap-highlight-color: transparent; }
-  .carregando { font-family: system-ui, sans-serif; color: #8A97A3; text-align: center; padding: 60px 20px; }
+  /* no iPhone, o relógio e a bateria ficam sempre em branco: uma faixa escura atrás deles os mantém legíveis em qualquer tema */
+  #faixa-status { position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: #0b0b0b; z-index: 200; pointer-events: none; }
+  .carregando { font-family: system-ui, sans-serif; color: #636360; text-align: center; padding: 60px 20px; }
 </style>
+<script>
+  // pinta o fundo com o tema guardado antes de o app carregar, para não piscar
+  (function () {
+    try {
+      var fundo = { mono: ["#efefed", "#0b0b0b"], pastel: ["#e6ecef", "#0c1216"], ocean: ["#e4ebf0", "#0a1118"], sage: ["#e9ebe4", "#0c120f"] };
+      var p = fundo[localStorage.getItem("financas:paleta")] || fundo.mono;
+      var cor = p[localStorage.getItem("financas:tema") === "dark" ? 1 : 0];
+      document.documentElement.style.background = cor;
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", cor);
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body>
+<div id="faixa-status"></div>
 <div id="root"><div class="carregando">Abrindo…</div></div>
 <script src="bundle.js"></script>
 <script>

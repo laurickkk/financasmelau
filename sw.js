@@ -1,5 +1,5 @@
 // Service worker: guarda o app em cache para abrir offline.
-const CACHE = "financas-v10";
+const CACHE = "financas-v11";
 const ARQUIVOS = [
   "./",
   "./index.html",
@@ -12,7 +12,11 @@ const ARQUIVOS = [
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting())
+    caches
+      .open(CACHE)
+      // "reload" busca sempre no servidor, sem aproveitar cópia velha guardada pelo navegador
+      .then((c) => c.addAll(ARQUIVOS.map((u) => new Request(u, { cache: "reload" }))))
+      .then(() => self.skipWaiting())
   );
 });
 
