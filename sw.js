@@ -1,5 +1,5 @@
 // Service worker: guarda o app em cache para abrir offline.
-const CACHE = "financas-v11";
+const CACHE = "financas-v12";
 const ARQUIVOS = [
   "./",
   "./index.html",
